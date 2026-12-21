@@ -161,6 +161,7 @@ else
       else
         BUILD_COMMIT=true
         TARGET_COMMIT="$2"
+        VERSION_REQUESTED=true
         shift
       fi
     ;;
@@ -635,6 +636,29 @@ if [ $HANDLE_CORESCRIPTS ]; then
     fi
     cd "$BASE"
   fi
+
+fi
+
+# Apply an explicit --version to CoreScripts as well, unless --handle-corescripts already does it
+if [ $VERSION_REQUESTED ] && [ ! $HANDLE_CORESCRIPTS ] && [ $REBUILD ]; then
+
+  CORESCRIPTS_COMMIT="$TARGET_COMMIT"
+  if [[ "$TARGET_COMMIT" == "" || "$TARGET_COMMIT" == "latest" ]]; then
+    CORESCRIPTS_COMMIT="master"
+  elif [ "$TARGET_COMMIT" == "stable" ]; then
+    CORESCRIPTS_COMMIT="$TES3MP_STABLE_VERSION"
+  fi
+
+  cd "$KEEPERS"/CoreScripts
+  if git rev-parse --verify --quiet "refs/remotes/origin/$CORESCRIPTS_COMMIT" > /dev/null || git rev-parse --verify --quiet "refs/heads/$CORESCRIPTS_COMMIT" > /dev/null; then
+    echo -e "\nChecking out CoreScripts $CORESCRIPTS_COMMIT"
+    git stash
+    git pull
+    git checkout "$CORESCRIPTS_COMMIT"
+  else
+    echo -e "\n(!) No CoreScripts branch named \"$CORESCRIPTS_COMMIT\", leaving CoreScripts unchanged (!)"
+  fi
+  cd "$BASE"
 
 fi
 

@@ -342,6 +342,8 @@ if [ $INSTALL ]; then
           libboost-thread-dev \
           libboost-program-options-dev \
           libboost-system-dev \
+          libboost-iostreams-dev \
+          liblz4-dev \
           libavcodec-dev \
           libavformat-dev \
           libavutil-dev \
@@ -420,6 +422,8 @@ press ENTER to continue"
           libboost-thread-dev \
           libboost-program-options-dev \
           libboost-system-dev \
+          libboost-iostreams-dev \
+          liblz4-dev \
           libbullet-dev \
           libavcodec-dev \
           libavformat-dev \

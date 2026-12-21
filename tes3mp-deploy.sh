@@ -330,7 +330,7 @@ if [ $INSTALL ]; then
           git \
           cmake \
           libopenal-dev \
-          qt5-default \
+          qtchooser \
           qtbase5-dev \
           qtbase5-dev-tools \
           qttools5-dev-tools \
@@ -408,7 +408,7 @@ press ENTER to continue"
           git \
           cmake \
           libopenal-dev \
-          qt5-default \
+          qtchooser \
           qtbase5-dev \
           qtbase5-dev-tools \
           qttools5-dev-tools \
